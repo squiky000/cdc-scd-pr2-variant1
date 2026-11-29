@@ -38,7 +38,7 @@ services:
       timeout: 5s
       retries: 40
   connect:
-    image: debezium/connect:3.0
+    image: debezium/connect:3.0.0.Final
     depends_on:
       db: {condition: service_healthy}
       kafka: {condition: service_healthy}
