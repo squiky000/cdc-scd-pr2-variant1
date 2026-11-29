@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="CDC и история" id="cdc">
+    <mxGraphModel pageWidth="1800" pageHeight="850" page="1" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="История изменений справочника" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;fontFamily=Segoe UI;fontSize=36;fontColor=#173149;">
+          <mxGeometry x="50" y="30" width="1000" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Практическая работа № 2  /  Вариант 1" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;fontFamily=Segoe UI;fontSize=22;fontColor=#173149;">
+          <mxGeometry x="50" y="90" width="1000" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="pg" value="PostgreSQL&#10;Операционный справочник" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf2f4;strokeColor=#90a8b4;fontFamily=Segoe UI;fontSize=20;fontColor=#173149;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="180" width="275" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="cdc" value="Debezium&#10;Чтение WAL и snapshot" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e6effb;strokeColor=#81a7ca;fontFamily=Segoe UI;fontSize=20;fontColor=#173149;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="390" y="180" width="275" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="kafka" value="Kafka&#10;События по ключу клиента" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e6effb;strokeColor=#81a7ca;fontFamily=Segoe UI;fontSize=20;fontColor=#173149;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="730" y="180" width="275" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="spark" value="Spark Streaming&#10;Микробатч, SCD Type 2" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e6effb;strokeColor=#81a7ca;fontFamily=Segoe UI;fontSize=20;fontColor=#173149;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="180" width="275" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="ice" value="Iceberg + MinIO&#10;История в объектном хранилище" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#dff3e9;strokeColor=#76ad91;fontFamily=Segoe UI;fontSize=20;fontColor=#173149;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="180" width="275" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="catalog" value="Lakekeeper&#10;Каталог таблиц Iceberg" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#dff3e9;strokeColor=#76ad91;fontFamily=Segoe UI;fontSize=20;fontColor=#173149;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="1410" y="445" width="275" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="trino" value="Trino&#10;Запросы на дату" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff0d9;strokeColor=#c79c5b;fontFamily=Segoe UI;fontSize=20;fontColor=#173149;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="445" width="275" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="users" value="Аналитики&#10;История владельца и статуса" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff0d9;strokeColor=#c79c5b;fontFamily=Segoe UI;fontSize=20;fontColor=#173149;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="730" y="445" width="275" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="pg-cdc" value="WAL + snapshot" edge="1" parent="1" source="pg" target="cdc" style="exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;strokeColor=#557284;strokeWidth=2;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cdc-kafka" value="CDC" edge="1" parent="1" source="cdc" target="kafka" style="exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;strokeColor=#557284;strokeWidth=2;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kafka-spark" value="события" edge="1" parent="1" source="kafka" target="spark" style="exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;strokeColor=#557284;strokeWidth=2;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="spark-ice" value="MERGE" edge="1" parent="1" source="spark" target="ice" style="exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;strokeColor=#557284;strokeWidth=2;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="catalog-ice" value="метаданные" edge="1" parent="1" source="catalog" target="ice" style="exitX=0.5;exitY=0;entryX=0.5;entryY=1;endArrow=block;strokeColor=#557284;strokeWidth=2;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="trino-catalog" value="каталог" edge="1" parent="1" source="trino" target="catalog" style="exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;strokeColor=#557284;strokeWidth=2;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ice-trino" value="чтение" edge="1" parent="1" source="ice" target="trino" style="exitX=0;exitY=0.7;entryX=1;entryY=0;endArrow=block;strokeColor=#557284;strokeWidth=2;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="trino-users" value="результат" edge="1" parent="1" source="trino" target="users" style="exitX=0;exitY=0.5;entryX=1;entryY=0.5;endArrow=block;strokeColor=#557284;strokeWidth=2;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="Серый — источник    Синий — захват и обработка    Зелёный — хранение    Жёлтый — доступ к данным" vertex="1" parent="1" style="text;html=0;align=left;verticalAlign=middle;fontFamily=Segoe UI;fontSize=20;fontColor=#173149;">
+          <mxGeometry x="50" y="670" width="1600" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
