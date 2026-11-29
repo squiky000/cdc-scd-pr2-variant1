@@ -1,0 +1,20 @@
+name: Проверка CDC и SCD Type 2
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cdc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Запустить поток и проверить историю
+        run: bash cdc/check.sh
+      - name: Журнал сервисов
+        if: failure()
+        run: docker compose logs --tail=150
+      - name: Остановить стенд
+        if: always()
+        run: docker compose down
